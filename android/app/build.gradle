@@ -42,7 +42,7 @@ android {
 
     defaultConfig {
         applicationId "com.accessiblespiritual.talking_tasbih"
-        minSdk 21
+        minSdk 24
         targetSdk 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
