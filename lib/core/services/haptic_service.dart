@@ -1,98 +1,28 @@
 import 'package:vibration/vibration.dart';
-import 'package:flutter/foundation.dart';
 
+/// Service for haptic feedback (vibration)
+/// Provides vibration feedback for counter increments and alignment
 class HapticService {
-  bool _isAvailable = false;
-  bool _isInitialized = false;
+  static final HapticService _instance = HapticService._internal();
 
-  bool get isAvailable => _isAvailable;
-  bool get isInitialized => _isInitialized;
-
-  Future<void> initialize() async {
-    if (_isInitialized) return;
-
-    try {
-      _isAvailable = await Vibration.hasVibrator() ?? false;
-    } catch (e) {
-      debugPrint('Haptic initialization error: $e');
-      _isAvailable = false;
-    }
-
-    _isInitialized = true;
+  factory HapticService() {
+    return _instance;
   }
 
-  Future<void> lightTap() async {
-    if (!_isAvailable) return;
+  HapticService._internal();
 
-    try {
-      await Vibration.vibrate(duration: 10);
-    } catch (e) {
-      debugPrint('Light vibration error: $e');
-    }
+  /// Light vibration for counter increment
+  Future<void> lightVibrate() async {
+    await Vibration.vibrate(duration: 50);
   }
 
-  Future<void> mediumTap() async {
-    if (!_isAvailable) return;
-
-    try {
-      await Vibration.vibrate(duration: 25);
-    } catch (e) {
-      debugPrint('Medium vibration error: $e');
-    }
+  /// Heavy vibration for important events
+  Future<void> heavyVibrate() async {
+    await Vibration.vibrate(duration: 100);
   }
 
-  Future<void> strongVibration() async {
-    if (!_isAvailable) return;
-
-    try {
-      await Vibration.vibrate(duration: 100);
-    } catch (e) {
-      debugPrint('Strong vibration error: $e');
-    }
-  }
-
-  Future<void> targetComplete() async {
-    if (!_isAvailable) return;
-
-    try {
-      // Pattern: wait, vibrate, wait, vibrate
-      await Vibration.vibrate(pattern: [0, 100, 50, 100, 50, 200]);
-    } catch (e) {
-      debugPrint('Target complete vibration error: $e');
-    }
-  }
-
-  Future<void> qiblaAligned() async {
-    if (!_isAvailable) return;
-
-    try {
-      await Vibration.vibrate(pattern: [0, 50, 100, 50, 100, 50]);
-    } catch (e) {
-      debugPrint('Qibla alignment vibration error: $e');
-    }
-  }
-
-  Future<void> warning() async {
-    if (!_isAvailable) return;
-
-    try {
-      await Vibration.vibrate(pattern: [0, 200, 100, 200]);
-    } catch (e) {
-      debugPrint('Warning vibration error: $e');
-    }
-  }
-
-  Future<void> success() async {
-    if (!_isAvailable) return;
-
-    try {
-      await Vibration.vibrate(duration: 150);
-    } catch (e) {
-      debugPrint('Success vibration error: $e');
-    }
-  }
-
-  void dispose() {
-    _isInitialized = false;
+  /// Pattern vibration for Qibla alignment
+  Future<void> patternVibrate() async {
+    await Vibration.vibrate(pattern: [0, 100, 200, 100]);
   }
 }

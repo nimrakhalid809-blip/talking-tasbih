@@ -1,78 +1,41 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
-extension BuildContextAccessibilityExtension on BuildContext {
-  void announceForAccessibility(String message) {
-    SemanticsService.announce(message, TextDirection.ltr);
+/// Accessibility utilities for semantic widgets and screen reader support
+class AccessibilityUtils {
+  /// Build semantic label for counter with current count
+  static String counterLabel(int count, String zikrName) {
+    return '$zikrName, count $count';
   }
 
-  void announceScreen(String screenName) {
-    SemanticsService.announce(
-      'Talking Tasbih Counter. $screenName screen.',
-      TextDirection.ltr,
+  /// Build semantic label for buttons
+  static String buttonLabel(String action, [String? description]) {
+    return description != null ? '$action, $description' : action;
+  }
+
+  /// Get text scale for extra large text mode
+  static double getTextScale(bool extraLarge) {
+    return extraLarge ? 1.3 : 1.0;
+  }
+
+  /// Get button padding for large button mode
+  static EdgeInsets getButtonPadding(bool largeButtons) {
+    if (largeButtons) {
+      return const EdgeInsets.symmetric(horizontal: 48, vertical: 24);
+    }
+    return const EdgeInsets.symmetric(horizontal: 40, vertical: 20);
+  }
+
+  /// Create accessible container for counter display
+  static Semantics createAccessibleContainer({
+    required int count,
+    required String zikrName,
+    required Widget child,
+  }) {
+    return Semantics(
+      label: counterLabel(count, zikrName),
+      button: false,
+      enabled: true,
+      child: child,
     );
   }
-}
-
-class AccessibilityFocusNode {
-  AccessibilityFocusNode._();
-
-  static void requestFocus(BuildContext context) {
-    SemanticsService.announce('', TextDirection.ltr);
-  }
-}
-
-mixin AccessibilityAnnouncer<T extends StatefulWidget> on State<T> {
-  String get semanticsLabel;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _scheduleAnnouncement();
-  }
-
-  void _scheduleAnnouncement() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        SemanticsService.announce(semanticsLabel, TextDirection.ltr);
-      }
-    });
-  }
-}
-
-void accessibleShowDialog({
-  required BuildContext context,
-  required Widget Function(BuildContext) builder,
-  String? barrierLabel,
-  bool barrierDismissible = true,
-}) {
-  showDialog(
-    context: context,
-    barrierDismissible: barrierDismissible,
-    barrierLabel: barrierLabel,
-    builder: (context) => Semantics(
-      label: barrierLabel ?? '',
-      container: true,
-      child: builder(context),
-    ),
-  );
-}
-
-Future<T?> accessibleShowModalBottomSheet<T>({
-  required BuildContext context,
-  required WidgetBuilder builder,
-  String? accessibilityLabel,
-  bool isScrollControlled = false,
-  bool useRootNavigator = true,
-}) {
-  return showModalBottomSheet<T>(
-    context: context,
-    isScrollControlled: isScrollControlled,
-    useRootNavigator: useRootNavigator,
-    builder: (context) => Semantics(
-      label: accessibilityLabel ?? '',
-      container: true,
-      child: builder(context),
-    ),
-  );
 }
