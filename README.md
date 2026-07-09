@@ -137,6 +137,6 @@ This application is designed for accessibility and spiritual use by the Muslim c
 1. SubhanAllah ( سُبْحَانَ ٱللَّٰهِ )
 2. Alhamdulillah ( ٱلْحَمْدُ لِلَّٰهِ )
 3. Allahu Akbar ( ٱللَّٰهُ أَكْبَرُ )
-4. Astaghfirullah ( أَسْتَغْفِرُ ٱللَّٰهَ )
+4. Astaghfirullah ( أَسْتَغْفِرُ ٱللَّٰهِ )
 5. La Ilaha Illallah ( لَا إِلَٰهَ إِلَّا ٱللَّٰهُ )
 6. Durood Sharif ( صَلَّى ٱللَّٰهُ عَلَيْهِ وَسَلَّمَ )
